@@ -1,0 +1,15 @@
+{
+  "name": "short-drama-skills",
+  "owner": {
+    "name": "AI Agents A-Z"
+  },
+  "description": "Skills for planning, writing, generating and finishing AI short dramas.",
+  "plugins": [
+    {
+      "name": "short-drama-skill",
+      "source": "./",
+      "license": "MIT",
+      "description": "AI short drama end to end: season plan, scripts, locked cast and voice bible, character sheets and plates, continuity-safe video prompts, credit-confirmed generation, FFmpeg assembly with karaoke subtitles, QC and release."
+    }
+  ]
+}

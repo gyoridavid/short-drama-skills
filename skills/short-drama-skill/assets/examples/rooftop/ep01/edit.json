@@ -1,0 +1,15 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "clips": [
+    {"id": "s01", "scene": 1, "file": "clips/s01_rooftop.mp4", "in": 0.0, "out": 13.0}
+  ],
+  "audio": [],
+  "overlays": [],
+  "music": {"file": "../audio/bed.m4a", "gain_db": -26, "duck": true, "fade_in": 0.0, "fade_out": 1.0, "loop": true},
+  "subtitles": {"file": "subtitles.json", "enabled": true},
+  "loudness": {"target_lufs": -14, "true_peak": -1.5, "lra": 11},
+  "output": "out/ep01.mp4",
+  "fade_out": 0.35
+}

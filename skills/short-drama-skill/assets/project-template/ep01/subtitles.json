@@ -1,0 +1,23 @@
+{
+  "style": {
+    "font": "Arial",
+    "size_pct": 5.2,
+    "primary": "#FFFFFF",
+    "highlight": "#FFD54A",
+    "outline": "#000000",
+    "outline_px": 4.0,
+    "margin_v_pct": 22,
+    "max_lines": 2,
+    "bold": true
+  },
+  "mode": "word",
+  "lines": [
+    {
+      "clip": "s01",
+      "speaker": "NAME",
+      "start": 0.4,
+      "end": 3.2,
+      "text": "Replace this with the first spoken line."
+    }
+  ]
+}

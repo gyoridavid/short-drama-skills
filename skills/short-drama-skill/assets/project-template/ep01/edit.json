@@ -1,0 +1,38 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "crf": 18,
+  "preset": "medium",
+  "clips": [
+    {
+      "id": "s01",
+      "scene": 1,
+      "file": "clips/s01_<slug>.mp4",
+      "in": 0.0,
+      "out": null
+    }
+  ],
+  "audio": [],
+  "overlays": [],
+  "music": {
+    "file": "",
+    "gain_db": -26,
+    "duck": true,
+    "loop": true,
+    "fade_in": 0.0,
+    "fade_out": 1.0
+  },
+  "subtitles": {
+    "file": "subtitles.json",
+    "enabled": true
+  },
+  "loudness": {
+    "target_lufs": -14,
+    "true_peak": -1.5,
+    "lra": 11
+  },
+  "output": "out/ep01.mp4",
+  "fade_in": 0.0,
+  "fade_out": 0.35
+}
