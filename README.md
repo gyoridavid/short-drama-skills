@@ -1,4 +1,4 @@
-# Short Drama Skill
+# Short Drama Skills
 
 An agent skill for making AI drama - vertical microdrama series, short films, single scenes - from an idea or a novel to a released episode:
 
