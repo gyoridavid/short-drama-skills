@@ -47,7 +47,8 @@ CONTINUITY
 <only if multiple location plates or props that must survive a cut; max three bullets>
 
 AUDIO
-<room tone, score, silence, dialogue texture>
+<two or three steady ambience sources, dialogue texture, silence - no music, no story sounds>
+Sound: only the spoken lines and the natural sound of this place. No music, no instruments, no singing, no phone sounds, no added sound effects.
 
 MOVEMENT NOTE
 In frame only: <people and spatial map>

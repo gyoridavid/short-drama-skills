@@ -322,16 +322,27 @@ Write it once, simply, then stop. **Do not pile up insistence.** An object menti
 
 ### 3.10 AUDIO
 
-Ambience, score and dialogue notes. Silence is written too; deliberate silence differs from audio that was forgotten.
+The location's natural sound and how the dialogue sits in it - nothing else. Video models with native audio (Seedance especially) hallucinate background music and stray effects: a phone buzz, a chime, a sting, a tonal drone. Every named sound is an invitation, and the model does not respect timing ("only in the last two seconds") or tone ("one soft note"). Keep the block plain and close it with the fixed clean-audio line.
+
+Rules:
+
+1. **No music, ever, in a video prompt.** No score, instruments, notes, stings, melodies or "music swells" - not even "until the last second". Music is added in the edit (`voice-and-audio.md` §4), where it can be timed, ducked and changed.
+2. **No story sounds.** A phone vibrating, a ringtone, a doorbell, a notification, an alarm, an elevator chime, a gunshot - anything the plot depends on is placed in the edit as SFX (`voice-and-audio.md` §5), clean and on the frame. In the picture, show the action silently (a hand pressing flat on a pocket).
+3. **Steady ambience only**, two or three sources, described by what makes them: wind, rain, traffic, distant voices, footsteps, cloth, cups. Avoid tonal words - *hum, buzz, drone, ring, whine, electric* - which models render as music-like tones.
+4. **Dialogue texture**: close or distant, dry or reverberant, pace, silence between lines.
+5. **End with the clean-audio line, word for word:**
+
+   `Sound: only the spoken lines and the natural sound of this place. No music, no instruments, no singing, no phone sounds, no added sound effects.`
 
 ```
 AUDIO
 Room tone of an open roof at night: steady wind over the parapet, distant
-traffic ten floors down, the hum of the water tank. A boot scuffing concrete. A
-parcel tape crackling. NO musical score until the final two seconds, then one
-low sustained cello note. Dialogue close and dry, unhurried, with real silence
-between lines.
+traffic ten floors down. A boot scuffing concrete, parcel tape crackling.
+Dialogue close and dry, unhurried, with real silence between lines.
+Sound: only the spoken lines and the natural sound of this place. No music, no instruments, no singing, no phone sounds, no added sound effects.
 ```
+
+`check_episode.py` fails an `AUDIO` block without the line, or one that asks for music or a story sound.
 
 ### 3.11 MOVEMENT NOTE
 

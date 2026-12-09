@@ -1018,6 +1018,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                     measured["offset"],
                 )
             )
+            # loudnorm falls back to dynamic mode when the gain it needs would break the
+            # peak ceiling, and the AAC encode adds inter-sample overshoot; a 4x-oversampled
+            # limiter 0.5 dB under the target keeps the delivered true peak in spec.
+            ceiling = 10 ** ((float(target["true_peak"]) - 0.5) / 20.0)
+            af_parts.append("aresample=192000")
+            af_parts.append(f"alimiter=limit={ceiling:.4f}:attack=3:release=60:level=false")
+            af_parts.append("aresample=48000")
             print(f"loudness: measured {measured['i']:.1f} LUFS, {measured['tp']:.1f} dBTP")
         elif args.dry_run:
             af_parts.append("loudnorm=I={}:TP={}:LRA={}".format(

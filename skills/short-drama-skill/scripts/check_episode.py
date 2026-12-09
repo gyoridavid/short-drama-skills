@@ -37,6 +37,14 @@ REQUIRED_SECTIONS = [
     "SHOT BREAKDOWN",
 ]
 
+CLEAN_AUDIO_LINE = "Sound: only the spoken lines and the natural sound of this place. No music, no instruments, no singing, no phone sounds, no added sound effects."
+AUDIO_MUSIC_RE = re.compile(
+    r"\b(music\w*|score|soundtrack|melod\w*|song|singing|piano|cello|violin|strings|guitar|synth\w*|drums?|"
+    r"percussion|orchestra\w*|choir|bass note|note|notes|chord\w*|sting|swell\w*|tune)\b", re.I)
+AUDIO_STORY_RE = re.compile(
+    r"\b(phones?|ringtone|ringing|rings|vibrat\w*|buzz\w*|notification|doorbell|chime\w*|beep\w*|alarm|siren|"
+    r"gunshot|hum|hums|humming|drone|whine)\b", re.I)
+
 BANNED_WORDS = [
     "9:16", "16:9", "1:1", "vertical", "horizontal",
     "=== ", "====",
@@ -421,6 +429,21 @@ def check_video_prompts(
         for phrase, haystack, label_text in checks:
             if phrase not in haystack.lower():
                 report.error("video-prompts.md", where, f"{label}: missing {label_text}")
+
+        audio_text = re.sub(r"\s+", " ", prompt[positions["AUDIO"]:positions["MOVEMENT NOTE"]])
+        audio_text = audio_text.replace("AUDIO", "", 1).strip()
+        if CLEAN_AUDIO_LINE not in audio_text:
+            report.error("video-prompts.md", where, f"{label}: AUDIO must end with the clean-audio line: '{CLEAN_AUDIO_LINE}'")
+        audio_rest = audio_text.replace(CLEAN_AUDIO_LINE, " ")
+        music = sorted({m.group(0).lower() for m in AUDIO_MUSIC_RE.finditer(audio_rest)})
+        if music:
+            report.error("video-prompts.md", where,
+                         f"{label}: AUDIO mentions music ({', '.join(music)}) - video models hallucinate score; "
+                         "add music in the edit, not the prompt")
+        story = sorted({m.group(0).lower() for m in AUDIO_STORY_RE.finditer(audio_rest)})
+        if story:
+            report.error("video-prompts.md", where,
+                         f"{label}: AUDIO names story or tonal sounds ({', '.join(story)}) - place them as SFX in the edit")
 
         flat_movement = re.sub(r"\s+", " ", movement)
         for field in ("In frame only:", "Opening:", "Pace:"):

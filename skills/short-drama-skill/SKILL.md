@@ -3,7 +3,7 @@ name: short-drama-skill
 description: "Plan, write, generate and finish an AI short drama (microdrama, vertical series, short film or single scene) end to end: season plan, pilot and episode scripts, cast bible with locked looks and voice designs, character sheets, location and prop plates, per-scene keyframe and video prompts, cost-confirmed generation through image/video/TTS/music APIs, dialogue and music, FFmpeg assembly with word-by-word karaoke subtitles, QC, covers, trailers and localized subtitles. Use this skill whenever someone wants to create an AI short drama, microdrama, vertical series, TikTok/Reels/Shorts drama, web series pilot, adaptation of a novel into episodes, episode scripts, character reference sheets, voice design, consistent AI video prompts, or asks to stitch generated clips into one episode with subtitles - even if they only mention one stage of the pipeline. Also use it when continuing an existing series, fixing inconsistent faces or voices between AI clips, or repairing prompts after a bad generation."
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.2.0"
 ---
 
 # Short Drama Skill
@@ -163,6 +163,7 @@ For each generation unit, write:
 
 1. **A keyframe prompt** - the still that opens the unit, composed exactly as the first shot line describes. If the generator supports first/last frames, add a last-frame prompt only where a clean end pose helps (a turn finishing, a hand arriving). Derive adjacent frames from the previous accepted frame when the camera has barely moved; re-anchor to the location plate when the angle reverses.
 2. **One video prompt** in eleven fixed blocks, plus an optional `CONTINUITY`: `VIDEO STYLE & FORMAT`, `LANGUAGE`, `OPTICS`, `CAMERA`, `LIGHTING`, `CRITICAL`, `CHARACTERS`, `LOCATION`, `AUDIO`, `MOVEMENT NOTE`, `SHOT BREAKDOWN`. Rules come first; the scene comes last.
+   `AUDIO` holds only steady location sound and dialogue texture, and ends with the clean-audio line (`scene-prompts.md` §3.10). Video models hallucinate music and stray effects; never invite them by naming music, instruments, notes or story sounds (phone buzz, chime, ringtone) - those go in the edit.
 
 The rules that make clips feel filmed rather than generated:
 
@@ -198,9 +199,12 @@ Read `references/edit-and-subtitles.md`.
 2. Build and align the subtitles - the words come from the script, the timings from the audio:
 
 ```bash
-python3 <skill>/scripts/subtitles_tool.py from-prompts --episode ep01   # LINES -> subtitles.json
-python3 <skill>/scripts/subtitles_tool.py align --episode ep01          # Whisper, or --words from any STT
+python3 <skill>/scripts/subtitles_tool.py from-prompts --episode ep01   # LINES -> subtitles.json (planned timings)
+python3 <skill>/scripts/subtitles_tool.py setup-aligner                 # once per machine (asks first: ~3 GB download)
+python3 <skill>/scripts/subtitles_tool.py align --episode ep01 --language en
 ```
+
+**Never estimate subtitle timings by eye, ear or from silence gaps** - planned windows drift by seconds once a model speaks late or pauses. If the aligner is not set up, ask the creator before installing it (it downloads PyTorch and a 1 GB model); if they decline, render, but say plainly in the handover that the subtitles use planned timings and will drift. `align` also reports lines the clip CHANGED, did NOT say, or speech it added - raise each with the creator as a take decision.
 
 3. From the project root (here `<skill>` is the folder containing this `SKILL.md`):
 

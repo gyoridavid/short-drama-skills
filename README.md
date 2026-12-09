@@ -101,7 +101,8 @@ skills/short-drama-skill/
     estimate_runtime.py        screen-time estimate of a script against the brief
     check_episode.py           structural + verbatim-lock checker for bible, prompts, script, subtitles, edit
     produce.py                 plan generation jobs, credit preview, CONFIRM gate, hand jobs to the MCP, file takes
-    subtitles_tool.py          subtitles from prompts, Whisper/STT alignment, SRT/VTT export
+    subtitles_tool.py          subtitles from prompts, transcription + forced alignment, SRT/VTT export
+    cohere_align_worker.py     runs the aligner (Cohere Transcribe 2 Nano) in its own environment
     assemble_episode.py        cut clips and stills, place audio, mix music, burn karaoke + text cards, loudness
     measure_video.py           QC a render; measure cuts, shot lengths and loudness of reference dramas
   assets/
@@ -114,7 +115,7 @@ skills/short-drama-skill/
 - Python 3.9+, standard library only.
 - FFmpeg and ffprobe with `libass` (burned subtitles) and `loudnorm`. Most full builds include both; macOS `brew install ffmpeg` usually works.
 - For generation (recommended): the Higgsfield MCP and credits on the account (see above).
-- Optional: `faster-whisper` (or `openai-whisper`, or whisper.cpp) for subtitle alignment.
+- For frame-accurate karaoke (recommended): the open Cohere Transcribe 2 Nano aligner, installed once with `python3 skills/short-drama-skill/scripts/subtitles_tool.py setup-aligner` (add `--cuda cu126` for an NVIDIA GPU). Needs [`uv`](https://docs.astral.sh/uv/) or Python 3.11+, and about 3 GB of disk. Runs on Apple Silicon, NVIDIA GPUs or the CPU.
 
 ## Generation in a session
 

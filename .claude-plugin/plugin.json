@@ -1,7 +1,7 @@
 {
   "name": "short-drama-skill",
   "description": "Plan, write, generate and finish AI short dramas and vertical microdramas: season plan, pilot and episode scripts, cast bible with locked looks and voices, character sheets, location and prop plates, per-scene keyframe and video prompts, credit-confirmed generation through the Higgsfield MCP, FFmpeg assembly with word-by-word karaoke subtitles, QC, covers, trailers and localized subtitles.",
-  "version": "2.0.0",
+  "version": "2.2.0",
   "author": {
     "name": "AI Agents A-Z"
   },

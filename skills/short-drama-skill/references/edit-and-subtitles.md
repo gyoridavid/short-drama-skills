@@ -125,13 +125,33 @@ python3 <skill>/scripts/subtitles_tool.py export --episode ep01 --srt --vtt
 
 `from-prompts` copies every `LINES` entry from `video-prompts.md` onto the clip whose `scene` matches (or whose filename starts `sNN_`), subtracting the clip's `in` trim. The text comes from the prompt, which came from the script, so the three stay identical.
 
-`align` listens to each clip and moves the timings to what was actually said:
+`align` listens to each clip and moves the timings to what was actually said. The default engine is **Cohere Transcribe 2 Nano** (open weights, Apache 2.0, 450M parameters, 14 languages), which is both a recogniser and a forced aligner:
 
-1. **Whisper** - `faster-whisper` (recommended: `pip install faster-whisper`), `openai-whisper`, or `whisper.cpp` with `WHISPER_CPP_MODEL` set. Used automatically when installed; `--language en`, `--model small`.
-2. **Any speech-to-text service** - save its word timestamps as JSON (`{"words": [{"word", "start", "end"}]}`, or Whisper's `segments`) and pass `--words s01=asr/s01.json`.
-3. **Estimate** - skip `align`; the assembler spreads each line across its window by word length. Check by eye and nudge `start`/`end` if a line lands early or late.
+1. It **transcribes** each clip with 10 ms word timings, and compares what it heard with the script for that clip - in one pass over the whole clip, so a line is found even when the model spoke it seconds away from its planned window.
+2. Where the clip said the lines as written (85%+ of the words), it **force-aligns the script's own words** onto the audio - exact text, exact timing, no recognition errors on names.
+3. Where the clip changed the words, it uses the recognised timings, keeps the script's text, and reports the line.
 
-Alignment only moves timings. The written words are kept even when the recogniser mishears ("carryin" still shows as "carrying"), unmatched words are interpolated between matched neighbours, and a line that cannot be found keeps its planned window and is reported - usually because the model dropped or paraphrased it, which is a repair, not a subtitle problem.
+Set it up once per machine; it lives in its own environment in the user cache folder, so the skill's scripts stay standard-library only:
+
+```bash
+python3 <skill>/scripts/subtitles_tool.py setup-aligner                 # macOS (Apple GPU), Linux, Windows (CPU)
+python3 <skill>/scripts/subtitles_tool.py setup-aligner --cuda cu126    # NVIDIA GPU on Windows/Linux (match your CUDA)
+```
+
+It needs `uv` (recommended) or Python 3.11+, and downloads PyTorch and transformers (a few GB) plus the model (~1 GB) on first use. It runs on CUDA, Apple Metal or CPU - chosen automatically, falling back to CPU if a GPU step fails; a one-minute episode takes well under a minute on CPU. `--device cpu` forces the CPU; `--language en` is recommended for short clips.
+
+Other engines: `--engine whisper` (if `faster-whisper` or `openai-whisper` is installed in the same Python), or `--words s01=asr/s01.json` with word timestamps from any speech-to-text service (`{"words": [{"word", "start", "end"}]}` or Whisper's `segments`).
+
+What `align` reports, and what to do:
+
+| Report | Meaning | Action |
+|---|---|---|
+| `heard 100% as written -> forced alignment` | Clean | Nothing |
+| `CHANGED '...' heard as '...'` | The model paraphrased the line | Keep the take and update the script, or regenerate; never "fix" it in the subtitles |
+| `NOT HEARD '...'` | The line is missing or unintelligible; planned timing kept | Listen; regenerate or cover the line |
+| `UNSCRIPTED speech heard` | Extra words (often foreign-language filler at the head) | Trim them in `edit.json` or regenerate |
+
+Do not estimate timings by eye or from silence gaps. Planned windows are where the prompt *asked* for speech, not where the model put it; the difference is often one to three seconds.
 
 If a line is spoken across a cut, keep it as one line on the timeline, timed to the voice, not to the picture. Subtitles belong to the audio.
 

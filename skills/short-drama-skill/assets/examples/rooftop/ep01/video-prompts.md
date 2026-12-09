@@ -108,10 +108,9 @@ appears or disappears between cuts unless Mara moves it on screen.
 
 AUDIO
 Room tone of an open roof at night: steady wind over the parapet, distant
-traffic ten floors down, the hum of the water tank. A boot scuffing concrete. A
-parcel tape crackling. NO musical score until the final two seconds, then one
-low sustained cello note. Dialogue close and dry, unhurried, with real silence
-between lines.
+traffic ten floors down. A boot scuffing concrete, parcel tape crackling.
+Dialogue close and dry, unhurried, with real silence between lines.
+Sound: only the spoken lines and the natural sound of this place. No music, no instruments, no singing, no phone sounds, no added sound effects.
 
 MOVEMENT NOTE
 In frame only: Mara and Dev. The fire door far left, the water tank screen

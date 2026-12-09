@@ -90,9 +90,9 @@ For a sting at one moment, place it as an `audio` track at the hook time instead
 
 ## 5. Sound effects and ambience
 
-The video model's own sound is usually enough for footsteps and room tone. Add SFX in the edit for:
+The video model's own sound is usually enough for footsteps and room tone - and that is all it should be asked for (`scene-prompts.md` §3.10). Add SFX in the edit for:
 
-- the **story sound** the plot depends on (the hinge, the lock, the phone buzz) - it must be clean and on time;
+- the **story sound** the plot depends on (the hinge, the lock, the phone buzz) - never in the video prompt, where the model gets it wrong or repeats it; place it here, clean and on the frame. The Higgsfield MCP's sound-effect library (search, preview, download) or its audio generator can supply it;
 - **sound bridges** across cuts - start the next unit's ambience 0.3-0.5s early;
 - **covering seams** between separately generated clips with a continuous room tone.
 
@@ -130,4 +130,6 @@ Targets: dialogue around -18 to -16 LUFS short-term before mastering, music 8-12
 | Words in a foreign language at the start | Model filler | Add one sentence at the end of `AUDIO`: "no speech before the first line" |
 | TTS sounds like an announcer | No delivery note; speed too high | Add the style sentence; speed 0.95; choose a less bright voice |
 | Music masks words | Bed too loud or not ducked | `gain_db` -26 or lower, `duck: true`; thin the cue's mid-range |
+| Music or a melody under a clip nobody asked for | The video model hallucinates score (common on Seedance) | First check the `AUDIO` block follows `scene-prompts.md` §3.10. Then either regenerate, or keep the take and strip it: separate stems (Higgsfield MCP `separate_stems`), keep the vocal stem as the clip's dialogue (`mute` the clip, place the vocal as `audio`), and lay a clean room-tone bed under it |
+| Stray effects: phone buzz, chime, beep, sting, drone | Named in the prompt, or hallucinated | Remove every story sound and tonal word from `AUDIO`; place the sound in the edit. If the take is otherwise good, separate stems as above, or `mute` the clip for that stretch by cutting it into two clips |
 | Subtitle highlight runs ahead of the voice | Planned timings, not real ones | `subtitles_tool.py align` |

@@ -9,7 +9,8 @@ Every script is Python 3.9+, standard library only, and runs from the project ro
 | `estimate_runtime.py` | 3 | Estimate screen time of `script.md` against the brief |
 | `check_episode.py` | 4-8 | Structural checker: locked blocks, prompt shape, dialogue, sources, timings, edit plan |
 | `produce.py` | 5-7 | Plan generation jobs, cost preview, confirmation gate, hand each job to the MCP tool, file outputs, takes log |
-| `subtitles_tool.py` | 7 | `subtitles.json` from `LINES`; align to real speech (Whisper or any STT); SRT/VTT |
+| `subtitles_tool.py` | 7 | `subtitles.json` from `LINES`; transcribe + force-align to real speech (Cohere Transcribe 2 Nano); SRT/VTT |
+| `cohere_align_worker.py` | 7 | Runs inside the aligner environment; called by `subtitles_tool.py align` |
 | `assemble_episode.py` | 7 | Cut, place audio, mix music, burn karaoke subtitles and text cards, loudness |
 | `measure_video.py` | 7-8, study | Measure cuts, shot lengths, loudness; QC a finished file; profile reference dramas |
 
@@ -85,12 +86,13 @@ The prompt is not copied into the job; it is read from the source document each 
 
 ```bash
 python3 $S/subtitles_tool.py from-prompts --episode ep01
-python3 $S/subtitles_tool.py align --episode ep01 [--language en] [--model small]
-python3 $S/subtitles_tool.py align --episode ep01 --words s01=asr/s01.json --only-supplied
+python3 $S/subtitles_tool.py setup-aligner [--cuda cu126]                 # once per machine
+python3 $S/subtitles_tool.py align --episode ep01 --language en [--device auto|cuda|mps|cpu]
+python3 $S/subtitles_tool.py align --episode ep01 --engine words --words s01=asr/s01.json
 python3 $S/subtitles_tool.py export --episode ep01 --srt --vtt
 ```
 
-Details in `edit-and-subtitles.md` §3. Whisper is optional; without it, `align` explains how to install one or accept word timings from any speech-to-text service.
+Details in `edit-and-subtitles.md` §3. The aligner is Cohere Transcribe 2 Nano (Apache 2.0), installed by `setup-aligner` into an isolated environment in the user cache folder (`~/.cache/short-drama-skill/cohere-asr`, or `%LOCALAPPDATA%\short-drama-skill\cohere-asr` on Windows; override with `SHORT_DRAMA_ALIGNER_HOME`). `cohere_align_worker.py` is the part that runs inside that environment.
 
 ## assemble_episode.py
 

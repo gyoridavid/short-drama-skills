@@ -87,7 +87,7 @@ Watch the whole episode once without pausing, on a phone if possible. Then watch
 | Continuity | Same face, hair, wardrobe, wound, prop, room layout across every cut |
 | Space | Does anyone cross to the wrong side of a door, table or street? |
 | Cut rhythm | Any two shots that feel the same size and angle in a row? Any shot too long? |
-| Sound | Intelligible at phone volume; no dropouts at joins; score supports rather than covers |
+| Sound | Intelligible at phone volume; no dropouts at joins; score supports rather than covers; no music or effects inside a clip that the edit did not add (hallucinated score, phone buzzes, chimes) |
 | Subtitles | In sync, legible, clear of faces and UI |
 | Ending | Does the last second pull forward, or does it fade into nothing? |
 
